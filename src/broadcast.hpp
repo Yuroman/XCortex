@@ -21,6 +21,7 @@ namespace XCortex{
       void init_param(){
         attr.name = name;
         attr.op = cvm::Op::Get(name);
+        assert(attr.op != nullptr);
         std::istringstream is(attr_str);
         utils::JSONReader reader(&is);
         reader.Read(&attr.dict);
